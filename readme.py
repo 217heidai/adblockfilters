@@ -7,7 +7,9 @@ from loguru import logger
 class Rule(object):
     def __init__(self, name:str, type:str, url:str, latest:str, update:bool=False):
         self.name = name
-        self.filename = self.name.replace(' ', '_') + '.txt'
+        # GitHub Release 资产名会把 ' 换成 .（CJX's -> CJX.s）但标签保留原名，
+        # softprops overwrite_files 匹配时报 Ambiguous 并中止整轮更新；文件名先换成 . 使名/标签一致。
+        self.filename = self.name.replace(' ', '_').replace("'", '.') + '.txt'
         self.type = type
         self.url = url
         self.latest = latest
